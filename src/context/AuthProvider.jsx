@@ -1,26 +1,19 @@
-import React, { createContext, useState, useEffect } from 'react'
+import { useState } from 'react'
 import { getLocalStorage, setLocalStorage } from '../utils/localStorage'
+import { AuthContext } from './AuthContext'
 
-export const AuthContext = createContext()
-
-const AuthProvider = ({children}) => {
-// localStorage.clear()
-
-const [userData, setUserData] = useState(null)
-
-useEffect(() => {
-  setLocalStorage()
-  const { employees } = getLocalStorage()
-setUserData( employees )
-
-}, [])
-    
+const AuthProvider = ({ children }) => {
+  const [userData, setUserData] = useState(() => {
+    setLocalStorage()
+    const { employees } = getLocalStorage()
+    return employees || []
+  })
 
   return (
     <div>
-        <AuthContext.Provider value={[userData,setUserData]}>
-            {children}
-        </AuthContext.Provider>
+      <AuthContext.Provider value={[userData, setUserData]}>
+        {children}
+      </AuthContext.Provider>
     </div>
   )
 }

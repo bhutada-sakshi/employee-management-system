@@ -1,5 +1,3 @@
-import React from 'react'
-
 const TaskListNumber = ({data}) => {
   return (
     <div className='flex mt-10 justify-between gap-5 screen'>

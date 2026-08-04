@@ -1,20 +1,22 @@
-import React from 'react'
-
-const FailedTask = ({data}) => {
+const FailedTask = ({ data }) => {
   return (
-    <div className='flex-shrink-0 h-full w-[300px] p-5 bg-yellow-400 rounded-xl'>
-          <div className='flex justify-between items-center'>
-            <h3 className='bg-red-600 px-3 py-1'>{data?.category}</h3>
-            <h4>{data?.taskDate}</h4>
-          </div> 
-          <h2 className='mt-5 text-2xl font semibold'>{data?.taskTitle}</h2>
-          <p className='text-sm mt-2'>
-            {data?.taskDescription}
-          </p>
-          <div className='mt-2'>
-            <button className='w-full'>Failed</button>
-          </div>
-       </div>
+    <div className='flex-shrink-0 h-full w-[300px] p-5 bg-yellow-400 rounded-xl flex flex-col justify-between'>
+      <div>
+        <div className='flex justify-between items-center'>
+          <h3 className='bg-red-600 px-3 py-1 text-sm rounded text-white font-medium'>{data?.category}</h3>
+          <h4 className='text-sm text-gray-800 font-medium'>{data?.taskDate}</h4>
+        </div> 
+        <h2 className='mt-5 text-2xl font-semibold text-gray-900'>{data?.taskTitle}</h2>
+        <p className='text-sm mt-2 text-gray-800'>
+          {data?.taskDescription}
+        </p>
+      </div>
+      <div className='mt-4'>
+        <button disabled className='w-full bg-red-700 text-white font-medium py-2 text-sm rounded opacity-90 cursor-default shadow-sm'>
+          ✕ Failed
+        </button>
+      </div>
+    </div>
   )
 }
 
